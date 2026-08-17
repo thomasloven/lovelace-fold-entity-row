@@ -21,6 +21,7 @@ interface FoldEntityRowConfig {
   clickable?: boolean;
   mute?: boolean;
   state_color?: boolean;
+  color?: string;
 }
 
 const DEFAULT_CONFIG = {
@@ -128,8 +129,13 @@ class FoldEntityRow extends LitElement {
       this._config.state_color ??
       parentCard?._config?.state_color ??
       parentCard?.config?.state_color;
+    const color =
+      this._config.color ??
+      parentCard?._config?.color ??
+      parentCard?.config?.color;
     config = {
       state_color,
+      ...(color !== undefined ? { color } : {}),
       ...(head ? {} : this._config.group_config),
       ...config,
     };
